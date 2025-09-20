@@ -38,6 +38,10 @@ externalPort = 80
 localPort = 41675
 externalPort = 3000
 
+[[ports]]
+localPort = 43031
+externalPort = 3001
+
 [deployment]
 deploymentTarget = "autoscale"
 run = ["python", "server.py"]
