@@ -17,15 +17,15 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "YouTube Clone Server"
+args = "YouTube Clone Flask Server"
 
 [[workflows.workflow]]
-name = "YouTube Clone Server"
+name = "YouTube Clone Flask Server"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "python server.py"
+args = "python app.py"
 waitForPort = 5000
 
 [workflows.workflow.metadata]
@@ -34,10 +34,6 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
-
-[[ports]]
-localPort = 35623
-externalPort = 3002
 
 [[ports]]
 localPort = 41675
