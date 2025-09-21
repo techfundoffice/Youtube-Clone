@@ -5,6 +5,7 @@ channel = "stable-25_05"
 
 [agent]
 expertMode = true
+integrations = ["flask_google_oauth:1.0.0"]
 
 [workflows]
 runButton = "Project"
