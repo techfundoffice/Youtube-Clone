@@ -6,8 +6,14 @@ from flask_login import LoginManager, login_required, current_user
 
 app = Flask(__name__)
 
-# Secure configuration
-app.secret_key = os.environ.get('SECRET_KEY', os.urandom(24).hex())
+# Secure configuration - require SECRET_KEY in production
+if not os.environ.get('SECRET_KEY'):
+    # Generate a temporary key for development
+    import secrets
+    app.secret_key = secrets.token_hex(32)
+    print("Warning: Using temporary SECRET_KEY. Set SECRET_KEY environment variable for production.")
+else:
+    app.secret_key = os.environ.get('SECRET_KEY')
 
 # Secure session configuration
 app.config['SESSION_COOKIE_SECURE'] = True
@@ -67,4 +73,6 @@ with app.app_context():
     db.create_all()
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # Only enable debug in development
+    debug_mode = os.environ.get('FLASK_ENV') == 'development'
+    app.run(host='0.0.0.0', port=5000, debug=debug_mode)
